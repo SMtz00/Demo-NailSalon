@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A New You | Nails Spa & Beauty · Guadalupe, N.L.</title>
+<meta name="description" content="Manicure, pedicure, pestañas, cejas y cera en Guadalupe, Nuevo León. Reserva por WhatsApp o en línea.">
+<meta property="og:title" content="A New You | Nails Spa & Beauty">
+<meta property="og:image" content="images/unascafe.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BeautySalon","name":"A New You Nails Spa & Beauty",
+"telephone":"+528144931066","sameAs":["https://www.instagram.com/anewyoumx"],
+"address":{"@type":"PostalAddress","streetAddress":"Av. Pablo Livas 425A, Col. Tres Caminos","postalCode":"67190","addressLocality":"Guadalupe","addressRegion":"N.L.","addressCountry":"MX"},
+"openingHours":"Mo-Su 10:00-20:30"}
+</script>
+<style>
+:root{
+  --sand:#e8dcc8; --cream:#f7f3ec; --white:#ffffff;
+  --brown:#4a3326; --brown-deep:#3e2a1f; --brown-soft:#7a5c47;
+  --gold:#c9a24d; --gold-dark:#b8913e; --amber:#f5d27a; --taupe:#a39e98; --wood:#d8bc94;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:var(--sand);color:var(--brown);line-height:1.65}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:1080px;margin:auto;padding:0 20px}
+section{padding:80px 0}
+.eyebrow{color:var(--gold-dark);letter-spacing:3px;text-transform:uppercase;font-size:.72rem;font-style:normal}
+h2{font-size:2.6rem;margin:6px 0 14px;line-height:1.15}
+.line{width:70px;height:2px;background:var(--gold);margin:0 0 34px}
+.center{text-align:center}.center .line{margin:0 auto 34px}
+
+header{position:sticky;top:0;z-index:50;background:rgba(247,243,236,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--gold)}
+nav{display:flex;justify-content:space-between;align-items:center;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.45rem;font-weight:600}
+.brand img{height:40px;width:40px;object-fit:cover;border-radius:50%;border:1px solid var(--gold)}
+nav ul{display:flex;gap:22px;list-style:none;font-size:.86rem}
+nav ul a:hover{color:var(--gold-dark)}
+.menu-btn{display:none;background:none;border:1px solid var(--gold);color:var(--brown);padding:6px 12px;border-radius:20px;font-size:1rem;cursor:pointer}
+@media(max-width:820px){
+  .menu-btn{display:block}
+  nav ul{display:none;position:absolute;top:68px;left:0;right:0;background:var(--cream);flex-direction:column;padding:18px 24px;gap:14px;border-bottom:1px solid var(--gold)}
+  nav ul.open{display:flex}
+}
+
+.btn{display:inline-block;background:var(--gold);color:var(--white);padding:13px 30px;border-radius:30px;border:none;cursor:pointer;font-family:inherit;font-size:.92rem;letter-spacing:.5px;transition:.2s}
+.btn:hover{background:var(--gold-dark);transform:translateY(-2px)}
+.btn.outline{background:none;border:1.5px solid var(--gold);color:var(--brown)}
+.btn.outline:hover{background:var(--gold);color:var(--white)}
+.btn.dark{background:var(--brown)}.btn.dark:hover{background:var(--brown-deep)}
+
+.hero{position:relative;min-height:88vh;display:flex;align-items:center;text-align:center;color:var(--white);
+  background:linear-gradient(rgba(62,42,31,.62),rgba(62,42,31,.62)),url('images/sillones.jpg') center/cover}
+.hero .container{padding-top:40px;padding-bottom:40px}
+.hero img.logo{width:120px;height:120px;margin:0 auto 18px;border-radius:50%;border:2px solid var(--gold);object-fit:cover}
+.hero h1{font-size:clamp(2.8rem,8vw,5rem);line-height:1.05;margin:8px 0 16px}
+.hero h1 em{color:var(--amber)}
+.hero p{max-width:520px;margin:0 auto 30px;color:var(--cream);font-weight:300}
+.hero .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero .btn.outline{color:var(--white)}
+
+.perks{background:var(--brown-deep);color:var(--cream);padding:22px 0}
+.perks ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;font-size:.85rem}
+.perks li::before{content:"✦ ";color:var(--gold)}
+
+.tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:30px}
+.tab{background:var(--cream);border:1px solid var(--gold);color:var(--brown);padding:9px 22px;border-radius:30px;cursor:pointer;font-family:inherit;font-size:.88rem}
+.tab.active{background:var(--gold);color:var(--white)}
+.price-group{display:none;background:var(--cream);border-radius:28px 28px 120px 28px;padding:34px;box-shadow:0 8px 24px rgba(74,51,38,.08);border-top:3px solid var(--gold)}
+.price-group.active{display:block}
+.price-group h3{font-size:1.7rem;margin-bottom:12px}
+.item{display:flex;align-items:baseline;gap:10px;padding:9px 0}
+.item .name{flex:0 1 auto}
+.item .dots{flex:1;border-bottom:1px dotted var(--taupe);transform:translateY(-4px)}
+.item .price{color:var(--gold-dark);font-weight:500;white-space:nowrap}
+.note{font-size:.8rem;color:var(--brown-soft);margin-top:14px}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.gallery figure{overflow:hidden;border-radius:120px 120px 16px 16px;aspect-ratio:3/4;border:2px solid var(--gold);background:var(--wood)}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.gallery figure:hover img{transform:scale(1.06)}
+
+.about{background:var(--cream)}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.about .arch{border-radius:200px 200px 20px 20px;overflow:hidden;border:2px solid var(--gold);aspect-ratio:4/5}
+.about .arch img{width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
+
+.booking{background:var(--brown);color:var(--cream)}
+.booking h2{color:var(--white)}
+.booking .cols{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+@media(max-width:820px){.booking .cols{grid-template-columns:1fr}}
+.box{background:rgba(255,255,255,.07);border:1px solid var(--gold);border-radius:22px;padding:28px}
+.box h3{font-size:1.6rem;color:var(--amber);margin-bottom:10px}
+form{display:grid;gap:12px;margin-top:14px}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:10px;border:none;font-family:inherit;font-size:.92rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cal-frame{width:100%;height:520px;border:0;border-radius:14px;background:var(--cream);margin-top:12px}
+.cal-placeholder{display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--brown-soft);height:240px;border-radius:14px;background:var(--cream);margin-top:12px;font-size:.9rem}
+
+.branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:26px}
+.branch{background:var(--cream);border-radius:22px;overflow:hidden;box-shadow:0 8px 24px rgba(74,51,38,.08)}
+.branch .info{padding:24px}
+.branch h3{font-size:1.6rem}
+.branch ul{list-style:none;font-size:.9rem;margin:10px 0 16px}
+.branch ul li{margin-bottom:5px}
+.branch iframe{width:100%;height:230px;border:0}
+
+.social{text-align:center}
+.social .links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+
+footer{background:var(--brown-deep);color:var(--sand);text-align:center;padding:30px 20px;font-size:.8rem;border-top:2px solid var(--gold)}
+.wa{position:fixed;right:16px;bottom:16px;background:#25d366;color:#fff;padding:13px 20px;border-radius:40px;font-weight:500;font-size:.9rem;box-shadow:0 6px 16px rgba(0,0,0,.3);z-index:60}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#inicio" class="brand"><img src="images/logo.jpg" alt="Logo A New You"> A New You</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Menú">☰</button>
+      <ul id="menu">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#nosotras">Nosotras</a></li>
+        <li><a href="#reservar">Reservar</a></li>
+        <li><a href="#sucursales">Sucursales</a></li>
+        <li><a href="#redes">Redes</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="container">
+    <img class="logo" src="images/logo.jpg" alt="Logo A New You Nails Spa & Beauty">
+    <div class="eyebrow" style="color:var(--amber)">Nails Spa &amp; Beauty · Guadalupe, N.L.</div>
+    <h1>A New <em>You</em></h1>
+    <p>Un espacio para renovarte: uñas, pedicure spa, pestañas y cejas, con café en un ambiente tranquilo y elegante.</p>
+    <div class="btns">
+      <a class="btn" id="heroWa" href="#" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+      <a class="btn outline" href="#servicios">Ver servicios</a>
+    </div>
+  </div>
+</section>
+
+<div class="perks">
+  <div class="container">
+    <ul>
+      <li>Café, latte y agua</li>
+      <li>Wi-Fi gratis</li>
+      <li>Estacionamiento gratuito</li>
+      <li>Tarjeta y transferencia</li>
+      <li>Todos los días 10:00 – 20:30</li>
+    </ul>
+  </div>
+</div>
+
+<section id="servicios">
+  <div class="container center">
+    <div class="eyebrow">Lo que ofrecemos</div>
+    <h2>Servicios y precios</h2>
+    <div class="line"></div>
+    <div class="tabs" id="tabs"></div>
+    <div id="groups" style="text-align:left"></div>
+    <p class="note">Precios en MXN, válidos en todas las sucursales de A New You en Nuevo León </p>
+  </div>
+</section>
+
+<section id="galeria" style="background:var(--cream)">
+  <div class="container center">
+    <div class="eyebrow">Nuestro trabajo</div>
+    <h2>Galería</h2>
+    <div class="line"></div>
+    <div class="gallery">
+      <figure><img loading="lazy" src="images/unasdecolores.jpg" alt="Uñas con cromo, gemas y detalles dorados"></figure>
+      <figure><img loading="lazy" src="images/unascafe.jpg" alt="Uñas en tonos café con detalles dorados"></figure>
+      <figure><img loading="lazy" src="images/pestanas.jpg" alt="Pestañas con lash lifting"></figure>
+      <figure><img loading="lazy" src="images/pediindividual.jpg" alt="Pedicure spa con cítricos"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="nosotras">
+  <div class="container wrap">
+    <div class="arch"><img loading="lazy" src="images/pediengrupo.jpg" alt="Clientas disfrutando pedicure spa y bebidas"></div>
+    <div>
+      <div class="eyebrow">Sobre nosotras</div>
+      <h2>Un lugar para consentirte</h2>
+      <div class="line"></div>
+      <p>En A New You combinamos belleza y bienestar. Cada visita es una pausa: sillones cómodos, luz cálida, una bebida en la mano y un equipo que cuida cada detalle para que salgas sintiéndote renovada.</p>
+      <p style="margin-top:12px">Contamos con dos sucursales en Guadalupe, N.L.</p>
+      <p style="margin-top:20px"><a class="btn outline" id="reviewsBtn" href="#" target="_blank" rel="noopener">★ Ver reseñas en Google</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="reservar">
+  <div class="container">
+    <div class="center">
+      <div class="eyebrow" style="color:var(--gold)">Reservas</div>
+      <h2>Agenda tu cita</h2>
+      <div class="line"></div>
+    </div>
+    <div class="cols">
+      <div class="box">
+        <h3>Por WhatsApp</h3>
+        <p>Elige tu servicio y te abrimos el chat con el mensaje listo.</p>
+        <form id="bookForm">
+          <input type="text" id="name" placeholder="Tu nombre" required>
+          <select id="branch"><option>Sucursal Pablo Livas</option><option>Sucursal Ocampo</option></select>
+          <select id="service" required></select>
+          <div class="row"><input type="date" id="date" required><input type="time" id="time" required></div>
+          <textarea id="notes" rows="3" placeholder="Notas (opcional)"></textarea>
+          <button class="btn" type="submit">Enviar por WhatsApp</button>
+        </form>
+      </div>
+      <div class="box">
+        <h3>Calendario en vivo</h3>
+        <p>Consulta horarios disponibles y reserva en línea.</p>
+        <div id="calendar"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sucursales">
+  <div class="container center">
+    <div class="eyebrow">Visítanos</div>
+    <h2>Nuestras sucursales</h2>
+    <div class="line"></div>
+    <div class="branches" style="text-align:left">
+      <article class="branch">
+        <iframe loading="lazy" title="Mapa sucursal Pablo Livas" src="https://www.google.com/maps?q=Av.+Pablo+Livas+425A,+Tres+Caminos,+Guadalupe,+N.L.&output=embed"></iframe>
+        <div class="info">
+          <h3>Sucursal Pablo Livas</h3>
+          <ul>
+            <li>📍 Av. Pablo Livas 425A, Col. Tres Caminos, 67190 Guadalupe, N.L.</li>
+            <li>🕒 Todos los días, 10:00 a 20:30</li>
+            <li>📞 <a href="tel:+528144931066">81 4493 1066</a></li>
+          </ul>
+          <a class="btn dark" href="https://maps.app.goo.gl/g6ppq7sxbz6pB18R8" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </article>
+      <article class="branch">
+        <iframe loading="lazy" title="Mapa sucursal Ocampo" src="https://www.google.com/maps?q=Ocampo+123,+67202+Guadalupe,+N.L.&output=embed"></iframe>
+        <div class="info">
+          <h3>Sucursal Ocampo</h3>
+          <ul>
+            <li>📍 Ocampo #123, 67202 Guadalupe, N.L.</li>
+            <li>🕒 Todos los días, 10:00 a 20:30</li>
+          </ul>
+          <a class="btn dark" href="https://maps.app.goo.gl/wkrr5GManArDEJwL7" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="social" id="redes" style="background:var(--cream)">
+  <div class="container">
+    <div class="eyebrow">Síguenos</div>
+    <h2>Mantente al día</h2>
+    <div class="line" style="margin:0 auto 24px"></div>
+    <p>Mira nuestros diseños más recientes y promociones.</p>
+    <div class="links">
+      <a class="btn" href="https://www.instagram.com/anewyoumx" target="_blank" rel="noopener">Instagram @anewyoumx</a>
+      <a class="btn dark" href="https://www.facebook.com/profile.php?id=61556892504763" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 A New You Nails Spa &amp; Beauty · Guadalupe, Nuevo León</footer>
+<a class="wa" id="waFloat" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+
+<script>
+/* ===== CONFIGURACIÓN (edita aquí) ===== */
+const WA_NUMBER = "528144931066";            // CONFIRMAR: el otro número en la lista es 81 4078 1533
+const EASY_APPOINTMENTS_URL = "";   // más adelante: https://citas.calendariodisponible.com/index.php/booking
+const GOOGLE_REVIEWS_URL = "";               // pega aquí el link de reseñas de Google
+
+const SERVICES = {
+  "Manos": [
+    ["Mani clásico", "349"], ["Mani spa", "399"], ["Mani deluxe", "499"], ["Mani VIP", "649"]
+  ],
+  "Uñas": [
+    ["Esculturales liso", "449"], ["Baño acrílico liso", "349"],
+    ["Rubber base tono natural", "299"], ["Rubber base + gel liso", "349"],
+    ["Rubber base + efectos", "449"], ["Gelish tono liso", "249"], ["Gelish + efectos", "299"]
+  ],
+  "Pies": [
+    ["Gel tono liso", "249"], ["Acripie liso", "299"], ["Gel liso + exfoliación", "299"],
+    ["Pedi spa", "399"], ["Pedi deluxe", "499"], ["Pedi tropical", "649"]
+  ],
+  "Pestañas": [
+    ["Lash lifting", "349"], ["Clásicas", "450"], ["Hawaianas", "480"], ["Rímel", "499"],
+    ["Híbridas", "649"], ["Volumen", "699"], ["Mega volumen", "749"],
+    ["Volumen griego", "799"], ["Volumen brasileño", "849"], ["Volumen egipcio", "999"]
+  ],
+  "Cejas": [
+    ["Lami brows", "299"], ["Organic brows", "349"], ["Henna brows", "349"],
+    ["Microblading", "2500"], ["Microshading", "2800"]
+  ],
+  "Cera": [
+    ["Patillas", "80"], ["Ceja", "99"], ["Bozo", "99"], ["Axilas", "120"],
+    ["Medio brazo", "180"], ["Brazo completo", "250"], ["Media pierna", "349"], ["Piernas completas", "399"]
+  ],
+  "Otros": [
+    ["Vitamina", "50"], ["Calcio", "50"], ["Parafina", "100"], ["Cutícula", "30"],
+    ["Retiro de gel", "50"], ["Retiro de acrílico", "149"],
+    ["Retiro de acrílico exterior", "199"], ["Retiro de rubber", "99"]
+  ]
+};
+
+const tabs = document.getElementById("tabs"), groups = document.getElementById("groups"), sel = document.getElementById("service");
+Object.keys(SERVICES).forEach((cat, i) => {
+  const b = document.createElement("button");
+  b.className = "tab" + (i === 0 ? " active" : ""); b.textContent = cat; b.dataset.cat = cat;
+  tabs.appendChild(b);
+  const g = document.createElement("div");
+  g.className = "price-group" + (i === 0 ? " active" : ""); g.id = "g-" + cat;
+  g.innerHTML = `<h3>${cat}</h3>` + SERVICES[cat].map(([n, p]) =>
+    `<div class="item"><span class="name">${n}</span><span class="dots"></span><span class="price">${p ? "$" + Number(p).toLocaleString("es-MX") : "Consultar"}</span></div>`).join("");
+  groups.appendChild(g);
+  const og = document.createElement("optgroup"); og.label = cat;
+  SERVICES[cat].forEach(([n]) => { const o = document.createElement("option"); o.textContent = n; og.appendChild(o); });
+  sel.appendChild(og);
+});
+tabs.addEventListener("click", e => {
+  if (!e.target.dataset.cat) return;
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === e.target));
+  document.querySelectorAll(".price-group").forEach(g => g.classList.toggle("active", g.id === "g-" + e.target.dataset.cat));
+});
+
+const wa = t => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t)}`;
+const hello = "Hola, quiero reservar una cita en A New You.";
+["heroWa", "waFloat"].forEach(id => document.getElementById(id).href = wa(hello));
+
+document.getElementById("bookForm").onsubmit = e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value;
+  window.open(wa(`Hola, soy ${v("name")}. Quiero reservar ${v("service")} en ${v("branch")} el ${v("date")} a las ${v("time")}. ${v("notes")}`), "_blank");
+};
+document.getElementById("date").min = new Date().toISOString().split("T")[0];
+
+const cal = document.getElementById("calendar");
+cal.innerHTML = EASY_APPOINTMENTS_URL
+  ? `<iframe class="cal-frame" src="${EASY_APPOINTMENTS_URL}" title="Calendario de reservas"></iframe>`
+  : `<div class="cal-placeholder">Calendario próximamente. Mientras tanto, reserva por WhatsApp.</div>`;
+
+const rv = document.getElementById("reviewsBtn");
+if (GOOGLE_REVIEWS_URL) rv.href = GOOGLE_REVIEWS_URL; else rv.style.display = "none";
+
+document.getElementById("menuBtn").onclick = () => document.getElementById("menu").classList.toggle("open");
+document.querySelectorAll("#menu a").forEach(a => a.onclick = () => document.getElementById("menu").classList.remove("open"));
+</script>
+</body>
+</html>
