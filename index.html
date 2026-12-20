@@ -21,8 +21,8 @@
 </script>
   <style>
     :root {
-      /* FOTO DEL BANNER: cambia aquí la ruta por la foto final del salón (ej. images/web/banner-salon.jpg) */
-      --hero-foto: url('images/web/banner-salon.jpg');
+      /* FOTO DEL BANNER: cambia aquí la ruta de la foto del banner principal */
+      --hero-foto: url('images/banner.png');
       --sand: #e8dcc8;
       --cream: #f7f3ec;
       --white: #ffffff;
@@ -436,7 +436,8 @@
 
     .booking .cols {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 560px);
+      justify-content: center;
       gap: 34px
     }
 
@@ -890,6 +891,23 @@
       display: none
     }
 
+    .check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: .9rem;
+      cursor: pointer
+    }
+
+    .check input {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      margin-top: 3px;
+      padding: 0;
+      accent-color: var(--gold)
+    }
+
     #bookBox {
       scroll-margin-top: 84px
     }
@@ -1019,9 +1037,7 @@
       <h2>Galería</h2>
       <div class="line"></div>
       <div class="gallery">
-        <figure role="button" tabindex="0" data-agendar="Acrílico"><img loading="lazy" src="images/unasdecolores.jpg" alt="Uñas con cromo, gemas y detalles dorados">
-        </figure>
-        <figure role="button" tabindex="0" data-agendar="Manicure"><img loading="lazy" src="images/unascafe.jpg" alt="Uñas en tonos café con detalles dorados"></figure>
+        <figure role="button" tabindex="0" data-agendar="Pedi Tropical"><img loading="lazy" src="images/couch1.jpg" alt="Pedi Tropical: sillón de pedicure con charola de naranjas, limones, sales y toalla"></figure>
         <figure role="button" tabindex="0" data-agendar="Lash lifting"><img loading="lazy" src="images/pestanas.jpg" alt="Pestañas con lash lifting"></figure>
       </div>
     </div>
@@ -1061,15 +1077,11 @@
             <select id="service" required></select>
             <div class="row"><input type="date" id="date" required><input type="time" id="time" required></div>
             <textarea id="notes" rows="3" placeholder="Notas (opcional)"></textarea>
+            <label class="check"><input type="checkbox" id="designPhoto"> Tengo una foto de diseño y la enviaré por
+              WhatsApp</label>
             <p class="aviso" id="formAviso" role="alert" aria-live="polite"></p>
             <button class="btn" type="submit">Agendar por WhatsApp</button>
           </form>
-        </div>
-        <div class="box">
-          <h3>¿Tienes un diseño en mente?</h3>
-          <p>Envíanos la foto por WhatsApp.</p>
-          <p style="margin-top:18px"><a class="btn" id="designWa" href="#" target="_blank" rel="noopener">Enviar foto por
-              WhatsApp</a></p>
         </div>
       </div>
     </div>
@@ -1151,7 +1163,7 @@
             titulo: "El favorito de nuestras clientas",
             texto: "Exfoliación con frutas altas en vitamina C, para una exfoliación profunda, dejando suave y fresca tu piel."
           },
-          foto: "images/web/pedi-tropical.jpg", alt: "Pies en tina de pedicure con rodajas de naranja y limón"
+          foto: "", alt: ""   // sin foto aquí: la tina con naranjas está en el showcase de arriba
         }]
       ],
       "Pestañas": [
@@ -1182,20 +1194,23 @@
     const SHOWCASE = [
       {
         titulo: "Pedi Tropical", servicio: "Pedi Tropical",
-        fotos: [{ foto: "images/web/pedi-tropical-showcase.jpg", alt: "Sillón de pedicure con charola de naranjas, limones, sales y toalla" }]
+        fotos: [{ foto: "images/web/pedi-tropical.jpg", alt: "Pies en tina de pedicure con rodajas de naranja y limón" }]
       },
       {
         titulo: "Manicure", servicio: "Manicure",
         fotos: [
-          { foto: "images/web/manicure.jpg", alt: "Manicure en tonos azul marino y plata con efecto cromado" },
-          { foto: "images/web/manicure-2.jpg", alt: "Manicure en tonos café con efecto carey y detalles dorados" }
+          { foto: "images/bluenail.jpg", alt: "Manicure en tonos azul marino y plata con efecto cromado" },
+          { foto: "images/web/manicure-2.jpg", alt: "Manicure en tonos café con efecto carey y detalles dorados" },
+          { foto: "images/french-nail.jpg", alt: "Collage de manicure francés en tonos nude y rosa" },
+          { foto: "images/auranail.jpg", alt: "Collage de aura nails con degradado de colores" }
         ]
       },
       {
         titulo: "Acrílico", servicio: "Acrílico",
         fotos: [
-          { foto: "images/web/acrilico.jpg", alt: "Uñas largas en forma almendra con efecto chrome cobrizo" },
-          { foto: "images/web/acrilico-2.jpg", alt: "Uñas acrílicas largas con cromo de colores y gemas" }
+          { foto: "images/chrome.jpg", alt: "Collage de uñas largas en forma almendra con efecto chrome cobrizo" },
+          { foto: "images/web/acrilico-2.jpg", alt: "Uñas acrílicas largas con cromo de colores y gemas" },
+          { foto: "images/relievenail.jpg", alt: "Collage de uñas con relieve en colores brillantes" }
         ]
       }
     ];
@@ -1203,9 +1218,9 @@
 
     // 5) Fotos de la sección Despedidas de soltera y novias (foto: "" = marcador de posición)
     const FOTOS_NOVIAS = [
-      { foto: "images/web/novias-salon.jpg", alt: "Salón decorado con letrero Bride to Be y clientas en manicure" },
-      { foto: "images/web/novias-bebida.jpg", alt: "Mano sosteniendo una bebida con naranja y etiqueta de despedida" },
-      { foto: "images/web/novias-brindis.jpg", alt: "Brindis con copa entre globos dorados" }
+      { foto: "images/Bride.jpg", alt: "Mano sosteniendo una bebida con naranja y etiqueta de despedida" },
+      { foto: "images/Bride1.jpg", alt: "Salón decorado con letrero Bride to Be y clientas en manicure" },
+      { foto: "images/bride2.jpg", alt: "Brindis con copa entre globos dorados" }
     ];
 
     // 6) Sucursales
@@ -1319,6 +1334,7 @@
       $("formAviso").textContent = "";
       const [y, m, d] = v("date").split("-");
       let msg = `Hola, soy ${v("name")}. Quiero agendar una cita para ${v("service")} en ${v("branch")} el ${d}/${m}/${y} a las ${v("time")}.`;
+      if ($("designPhoto").checked) msg += " Te enviaré una foto del diseño que me gusta.";
       if (v("notes")) msg += ` Notas: ${v("notes")}`;
       window.open(wa(msg), "_blank");
     };
@@ -1374,7 +1390,6 @@
       </article>`).join("");
     $("branch").innerHTML = SUCURSALES.map(b => `<option>${b.nombre}</option>`).join("");
 
-    $("designWa").href = wa("Hola, quiero agendar una cita. Te comparto una foto del diseño que me gusta");
 
     const rv = $("reviewsBtn");
     if (GOOGLE_REVIEWS_URL) rv.href = GOOGLE_REVIEWS_URL; else rv.style.display = "none";
