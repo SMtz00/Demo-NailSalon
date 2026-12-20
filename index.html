@@ -690,6 +690,224 @@
       margin-bottom: 14px
     }
 
+    /* ===== Desplegables de la lista de precios ===== */
+    .acc-head {
+      width: 100%;
+      background: none;
+      border: 0;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      cursor: pointer
+    }
+
+    .acc-head .name {
+      text-decoration: underline dotted var(--gold);
+      text-underline-offset: 4px
+    }
+
+    .acc-head .caret {
+      color: var(--gold-dark);
+      transition: transform .2s;
+      font-size: .8rem
+    }
+
+    .acc.open .caret {
+      transform: rotate(180deg)
+    }
+
+    .acc-panel {
+      display: none;
+      background: var(--sand);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 4px 0 12px
+    }
+
+    .acc.open .acc-panel {
+      display: block
+    }
+
+    .acc-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px
+    }
+
+    .acc-inner:has(.acc-photo) {
+      grid-template-columns: 1fr minmax(0, 300px);
+      align-items: start
+    }
+
+    .incl {
+      list-style: none;
+      font-size: .9rem;
+      columns: 2;
+      column-gap: 24px;
+      margin-bottom: 10px
+    }
+
+    .incl li {
+      break-inside: avoid;
+      margin-bottom: 4px
+    }
+
+    .incl li::before {
+      content: "✦ ";
+      color: var(--gold)
+    }
+
+    .gift {
+      font-size: .9rem;
+      margin-bottom: 14px
+    }
+
+    .fav-box {
+      background: var(--cream);
+      border: 1.5px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: .9rem
+    }
+
+    .badge-inline {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--white);
+      font-size: .75rem;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 8px
+    }
+
+    .acc-photo {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      border: 2px solid var(--gold)
+    }
+
+    @media(max-width:640px) {
+      .acc-panel {
+        padding: 16px
+      }
+
+      .acc-inner:has(.acc-photo) {
+        grid-template-columns: 1fr
+      }
+
+      .incl {
+        columns: 1
+      }
+    }
+
+    /* ===== Presentación de fotos (showcase) ===== */
+    .gallery figure[role=button] {
+      cursor: pointer
+    }
+
+    .slider .track {
+      display: flex;
+      height: 100%;
+      transition: transform .5s ease
+    }
+
+    .slider .track>img,
+    .slider .track>.ph {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .gallery figure:hover .track img {
+      transform: none
+    }
+
+    .sl-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: rgba(247, 243, 236, .85);
+      color: var(--brown);
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 2
+    }
+
+    .sl-arrow.prev {
+      left: 10px
+    }
+
+    .sl-arrow.next {
+      right: 10px
+    }
+
+    .sl-dots {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 58px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      z-index: 2
+    }
+
+    .sl-dots button {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid var(--white);
+      background: transparent;
+      padding: 0;
+      cursor: pointer
+    }
+
+    .sl-dots button.on {
+      background: var(--gold);
+      border-color: var(--gold)
+    }
+
+    .showcase figcaption {
+      pointer-events: none
+    }
+
+    /* ===== Aviso del formulario ===== */
+    .aviso {
+      color: var(--amber);
+      font-size: .85rem;
+      min-height: 1px
+    }
+
+    .aviso:empty {
+      display: none
+    }
+
+    #bookBox {
+      scroll-margin-top: 84px
+    }
+
+    #bookBox.flash {
+      animation: flash 1.4s ease
+    }
+
+    @keyframes flash {
+      0% {
+        box-shadow: 0 0 0 0 rgba(201, 162, 77, .9)
+      }
+
+      100% {
+        box-shadow: 0 0 0 14px rgba(201, 162, 77, 0)
+      }
+    }
+
     /* ===== Novias ===== */
     .bridal {
       background: var(--cream)
@@ -725,8 +943,8 @@
         <button class="menu-btn" id="menuBtn" aria-label="Menú">☰</button>
         <ul id="menu">
           <li><a href="#servicios">Servicios</a></li>
-          <li><a href="#galeria">Galería</a></li>
           <li><a href="#novias">Novias</a></li>
+          <li><a href="#galeria">Galería</a></li>
           <li><a href="#nosotras">Nosotras</a></li>
           <li><a href="#reservar">Reservar</a></li>
           <li><a href="#sucursales">Sucursales</a></li>
@@ -744,7 +962,7 @@
       <p>Un espacio para renovarte: uñas, pedicure spa, pestañas y cejas, con café en un ambiente tranquilo y elegante.
       </p>
       <div class="btns">
-        <a class="btn" id="heroWa" href="#" target="_blank" rel="noopener">Agendar por WhatsApp</a>
+        <a class="btn" id="heroWa" href="#reservar" data-agendar="">Agendar por WhatsApp</a>
         <a class="btn outline" href="#servicios">Ver servicios</a>
       </div>
     </div>
@@ -783,13 +1001,15 @@
     </div>
   </section>
 
-  <!-- ===== Servicios con proceso (se editan en SERVICIOS_DETALLE, en la configuración) ===== -->
-  <section id="pedicure" style="padding-top:0">
+  <!-- ===== Despedidas de soltera y novias (contenido final pendiente) ===== -->
+  <section class="bridal" id="novias">
     <div class="container center">
-      <div class="eyebrow">Pedicure spa</div>
-      <h2>Conoce cada servicio</h2>
+      <div class="eyebrow">Paquetes especiales</div>
+      <h2>Despedidas de soltera y novias (bride)</h2>
       <div class="line"></div>
-      <div class="cards" id="cards"></div>
+      <p>Celebra con tus amigas o prepárate para tu gran día con un paquete pensado para ti. Pídenos información por WhatsApp.</p>
+      <div class="gallery" id="bridalGrid" style="margin-bottom:30px"></div>
+      <a class="btn" id="bridalWa" href="#reservar" data-agendar="Despedida de soltera / Bride">Pide información de paquetes</a>
     </div>
   </section>
 
@@ -799,11 +1019,10 @@
       <h2>Galería</h2>
       <div class="line"></div>
       <div class="gallery">
-        <figure><img loading="lazy" src="images/unasdecolores.jpg" alt="Uñas con cromo, gemas y detalles dorados">
+        <figure role="button" tabindex="0" data-agendar="Acrílico"><img loading="lazy" src="images/unasdecolores.jpg" alt="Uñas con cromo, gemas y detalles dorados">
         </figure>
-        <figure><img loading="lazy" src="images/unascafe.jpg" alt="Uñas en tonos café con detalles dorados"></figure>
-        <figure><img loading="lazy" src="images/pestanas.jpg" alt="Pestañas con lash lifting"></figure>
-        <figure><img loading="lazy" src="images/pediindividual.jpg" alt="Pedicure spa con cítricos"></figure>
+        <figure role="button" tabindex="0" data-agendar="Manicure"><img loading="lazy" src="images/unascafe.jpg" alt="Uñas en tonos café con detalles dorados"></figure>
+        <figure role="button" tabindex="0" data-agendar="Lash lifting"><img loading="lazy" src="images/pestanas.jpg" alt="Pestañas con lash lifting"></figure>
       </div>
     </div>
   </section>
@@ -833,15 +1052,16 @@
         <div class="line"></div>
       </div>
       <div class="cols">
-        <div class="box">
+        <div class="box" id="bookBox">
           <h3>Por WhatsApp</h3>
           <p>Elige tu servicio y te abrimos el chat con el mensaje listo.</p>
-          <form id="bookForm">
+          <form id="bookForm" novalidate>
             <input type="text" id="name" placeholder="Tu nombre" required>
             <select id="branch"></select>
             <select id="service" required></select>
             <div class="row"><input type="date" id="date" required><input type="time" id="time" required></div>
             <textarea id="notes" rows="3" placeholder="Notas (opcional)"></textarea>
+            <p class="aviso" id="formAviso" role="alert" aria-live="polite"></p>
             <button class="btn" type="submit">Agendar por WhatsApp</button>
           </form>
         </div>
@@ -852,18 +1072,6 @@
               WhatsApp</a></p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ===== Despedidas de soltera y novias (contenido final pendiente) ===== -->
-  <section class="bridal" id="novias">
-    <div class="container center">
-      <div class="eyebrow">Paquetes especiales</div>
-      <h2>Despedidas de soltera y novias (bride)</h2>
-      <div class="line"></div>
-      <p>[Texto pendiente] Celebra con tus amigas o prepárate para tu gran día con un paquete pensado para ti.</p>
-      <div class="gallery" id="bridalGrid" style="margin-bottom:30px"></div>
-      <a class="btn" id="bridalWa" href="#" target="_blank" rel="noopener">Pide información de paquetes</a>
     </div>
   </section>
 
@@ -900,82 +1108,51 @@
        ===================================================================== */
 
     // 1) WhatsApp (un solo lugar). Formato: 52 + número a 10 dígitos, sin espacios.
-    const WA_NUMBER = "528144931066";            // CONFIRMAR: el otro número en la lista es 81 4078 1533
+    const WA_NUMBER = "528144931066";
     const GOOGLE_REVIEWS_URL = "";               // pega aquí el link de reseñas de Google
 
-    // 2) Servicios con proceso (precios temporales: cambia solo los números)
-    //    foto: "" = muestra un marcador de posición
-    const SERVICIOS_DETALLE = [
-      {
-        nombre: "Pedi Spa", precio: 399,
-        descripcion: "Pedicure completo para pies limpios, suaves y bien cuidados.",
-        incluye: ["Sales relajantes", "Callosidades", "Limpieza de cutícula", "Limpieza de uñas", "Recorte de uñas",
-          "Exfoliante", "Crema hidratante", "Gel liso de regalo"],
-        foto: "", alt: "Pedicure spa en A New You"
-      },
-      {
-        nombre: "Pedi Deluxe", precio: 499,
-        descripcion: "Todo lo del Pedi Spa, con un extra de hidratación.",
-        incluye: ["Todo lo del Pedi Spa", "Mascarilla", "Jelly spa"],
-        foto: "", alt: "Pedicure deluxe con mascarilla y jelly spa"
-      },
-      {
-        nombre: "Pedi Tropical", precio: 599,
-        descripcion: "Nuestra experiencia más completa con frutas de temporada.",
-        incluye: ["Todo lo del Pedi Deluxe", "Frutas de temporada", "Masaje relajante"],
-        etiqueta: "El favorito de nuestras clientas",
-        extras: ["Exfoliación con frutas altas en vitamina C", "Exfoliación profunda", "Piel suave y fresca"],
-        foto: "images/web/pedi-tropical.jpg", alt: "Pies en tina de pedicure con rodajas de naranja y limón"
-      }
-    ];
-
-    // 3) Showcase debajo del banner (foto: "" = marcador de posición)
-    const SHOWCASE = [
-      { titulo: "Pedi Tropical", foto: "images/web/pedi-tropical-showcase.jpg", alt: "Sillón de pedicure con bandeja de naranjas, limones, sales y toalla", servicio: "Pedi Tropical" },
-      { titulo: "Manicure", foto: "images/web/manicure.jpg", alt: "Manicure en tonos azul marino y plata con efecto cromado", servicio: "manicure" },
-      { titulo: "Acrílico", foto: "images/web/acrilico.jpg", alt: "Uñas largas en forma almendra con efecto chrome cobrizo", servicio: "uñas acrílicas" }
-    ];
-
-    // 4) Fotos de la sección Despedidas de soltera y novias (foto: "" = marcador de posición)
-    const FOTOS_NOVIAS = [
-      { foto: "images/web/novias-salon.jpg", alt: "Salón decorado con letrero Bride to Be y clientas en manicure" },
-      { foto: "images/web/novias-bebida.jpg", alt: "Mano sosteniendo una bebida con naranja y etiqueta de despedida" },
-      { foto: "images/web/novias-brindis.jpg", alt: "Brindis con copa entre globos dorados" }
-    ];
-
-    // 5) Sucursales
-    const SUCURSALES = [
-      {
-        nombre: "Sucursal Pablo Livas",
-        direccion: "Av. Pablo Livas 425A, Col. Tres Caminos, 67190 Guadalupe, N.L.",
-        horario: "Todos los días, 10:00 a 20:30",
-        telefono: "81 4493 1066",
-        mapa: "Av. Pablo Livas 425A, Tres Caminos, Guadalupe, N.L.",
-        comoLlegar: "https://maps.app.goo.gl/g6ppq7sxbz6pB18R8"
-      },
-      {
-        nombre: "Sucursal Santa Cruz",
-        direccion: "Santa Cruz #123, 67202 Guadalupe, N.L.",   // CONFIRMAR dirección exacta
-        horario: "Todos los días, 10:00 a 20:30",
-        telefono: "",
-        mapa: "Santa Cruz 123, 67202 Guadalupe, N.L.",
-        comoLlegar: "https://maps.app.goo.gl/wkrr5GManArDEJwL7"   // CONFIRMAR link de la sucursal Santa Cruz
-      }
-    ];
-
-    // 6) Lista general de precios
+    // 2) Servicios y precios (precios temporales: cambia solo los números).
+    //    Formato: ["Nombre", "precio"]  o  ["Nombre", "precio", { incluye: [...], regalo: "...", foto: "...", alt: "..." }]
+    //    Si "incluye" tiene elementos, la línea se vuelve desplegable. Si está vacío [], queda como línea normal.
+    //    "favorito" (opcional) muestra el distintivo dorado dentro del panel.
     const SERVICES = {
       "Manos": [
-        ["Mani clásico", "349"], ["Mani spa", "399"], ["Mani deluxe", "499"], ["Mani VIP", "649"]
+        ["Mani clásico", "349", { incluye: [] }],
+        ["Mani spa", "399", { incluye: [] }],
+        ["Mani deluxe", "499", { incluye: [] }],
+        ["Mani VIP", "649", { incluye: [] }]
       ],
       "Uñas": [
-        ["Esculturales liso", "449"], ["Baño acrílico liso", "349"],
-        ["Rubber base tono natural", "299"], ["Rubber base + gel liso", "349"],
-        ["Rubber base + efectos", "449"], ["Gelish tono liso", "249"], ["Gelish + efectos", "299"]
+        ["Esculturales liso", "449", { incluye: [] }],
+        ["Baño acrílico liso", "349", { incluye: [] }],
+        ["Rubber base tono natural", "299", { incluye: [] }],
+        ["Rubber base + gel liso", "349", { incluye: [] }],
+        ["Rubber base + efectos", "449", { incluye: [] }],
+        ["Gelish tono liso", "249", { incluye: [] }],
+        ["Gelish + efectos", "299", { incluye: [] }]
       ],
       "Pies": [
-        ["Gel tono liso", "249"], ["Acripie liso", "299"], ["Gel liso + exfoliación", "299"]
-        // Pedi Spa, Pedi Deluxe y Pedi Tropical se agregan solos desde SERVICIOS_DETALLE (no repetir aquí)
+        ["Gel tono liso", "249"], ["Acripie liso", "299"], ["Gel liso + exfoliación", "299"],
+        ["Pedi Spa", "399", {
+          incluye: ["Sales relajantes", "Callosidades", "Limpieza de cutícula", "Limpieza de uñas", "Recorte de uñas",
+            "Exfoliante", "Crema hidratante"],
+          regalo: "Gel liso"
+        }],
+        ["Pedi Deluxe", "499", {
+          incluye: ["Sales relajantes", "Callosidades", "Limpieza de cutícula", "Limpieza de uñas", "Recorte de uñas",
+            "Exfoliante", "Mascarilla", "Jelly spa", "Crema hidratante"],
+          regalo: "Gel liso"
+        }],
+        ["Pedi Tropical", "599", {
+          incluye: ["Sales relajantes", "Callosidades", "Limpieza de cutícula", "Limpieza de uñas", "Recorte de uñas",
+            "Exfoliante", "Mascarilla", "Jelly spa", "Crema hidratante", "Frutas de temporada", "Masaje relajante"],
+          regalo: "Gel liso",
+          favorito: {
+            titulo: "El favorito de nuestras clientas",
+            texto: "Exfoliación con frutas altas en vitamina C, para una exfoliación profunda, dejando suave y fresca tu piel."
+          },
+          foto: "images/web/pedi-tropical.jpg", alt: "Pies en tina de pedicure con rodajas de naranja y limón"
+        }]
       ],
       "Pestañas": [
         ["Lash lifting", "349"], ["Clásicas", "450"], ["Hawaianas", "480"], ["Rímel", "499"],
@@ -997,68 +1174,192 @@
       ]
     };
 
+    // 3) Opciones extra del formulario (sin precio): las usan la galería y la sección de novias
+    const OPCIONES_EXTRA = ["Manicure", "Acrílico", "Despedida de soltera / Bride"];
+
+    // 4) Showcase debajo del banner. Con 1 foto queda fija; con varias se vuelve presentación automática.
+    //    servicio = lo que se selecciona en el formulario al tocar la foto.
+    const SHOWCASE = [
+      {
+        titulo: "Pedi Tropical", servicio: "Pedi Tropical",
+        fotos: [{ foto: "images/web/pedi-tropical-showcase.jpg", alt: "Sillón de pedicure con charola de naranjas, limones, sales y toalla" }]
+      },
+      {
+        titulo: "Manicure", servicio: "Manicure",
+        fotos: [
+          { foto: "images/web/manicure.jpg", alt: "Manicure en tonos azul marino y plata con efecto cromado" },
+          { foto: "images/web/manicure-2.jpg", alt: "Manicure en tonos café con efecto carey y detalles dorados" }
+        ]
+      },
+      {
+        titulo: "Acrílico", servicio: "Acrílico",
+        fotos: [
+          { foto: "images/web/acrilico.jpg", alt: "Uñas largas en forma almendra con efecto chrome cobrizo" },
+          { foto: "images/web/acrilico-2.jpg", alt: "Uñas acrílicas largas con cromo de colores y gemas" }
+        ]
+      }
+    ];
+    const SEGUNDOS_PRESENTACION = 4;
+
+    // 5) Fotos de la sección Despedidas de soltera y novias (foto: "" = marcador de posición)
+    const FOTOS_NOVIAS = [
+      { foto: "images/web/novias-salon.jpg", alt: "Salón decorado con letrero Bride to Be y clientas en manicure" },
+      { foto: "images/web/novias-bebida.jpg", alt: "Mano sosteniendo una bebida con naranja y etiqueta de despedida" },
+      { foto: "images/web/novias-brindis.jpg", alt: "Brindis con copa entre globos dorados" }
+    ];
+
+    // 6) Sucursales
+    const SUCURSALES = [
+      {
+        nombre: "Sucursal Pablo Livas",
+        direccion: "Av. Pablo Livas 425A, Col. Tres Caminos, 67190 Guadalupe, N.L.",
+        horario: "Todos los días, 10:00 a 20:30",
+        telefono: "81 4493 1066",
+        mapa: "Av. Pablo Livas 425A, Tres Caminos, Guadalupe, N.L.",
+        comoLlegar: "https://maps.app.goo.gl/g6ppq7sxbz6pB18R8"
+      },
+      {
+        nombre: "Sucursal Santa Cruz",
+        direccion: "Ocampo #123, 67202 Guadalupe, N.L.",
+        horario: "Todos los días, 10:00 a 20:30",
+        telefono: "81 4493 1066",
+        mapa: "Ocampo 123, 67202 Guadalupe, N.L.",
+        comoLlegar: "https://maps.app.goo.gl/wkrr5GManArDEJwL7"
+      }
+    ];
 
     /* ===================== FIN DE CONFIGURACIÓN ===================== */
 
-    const money = p => "$" + Number(p).toLocaleString("es-MX");
+    const $ = id => document.getElementById(id);
+    const money = p => p ? "$" + Number(p).toLocaleString("es-MX") : "Consultar";
     const wa = t => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t)}`;
-    const agendar = serv => wa(`Hola, quiero agendar una cita para ${serv}.`);
     const pic = (src, alt) => src
       ? `<img loading="lazy" src="${src}" alt="${alt}">`
       : `<div class="ph" role="img" aria-label="${alt}">Foto próximamente</div>`;
 
-    SERVICES["Pies"] = SERVICES["Pies"].concat(SERVICIOS_DETALLE.map(s => [s.nombre, String(s.precio)]));
-
-    const tabs = document.getElementById("tabs"), groups = document.getElementById("groups"), sel = document.getElementById("service");
+    /* ----- Lista de precios con desplegables ----- */
+    const tabs = $("tabs"), groups = $("groups"), sel = $("service");
+    const itemHTML = ([n, p, d]) => {
+      const row = `<span class="name">${n}</span><span class="dots"></span><span class="price">${money(p)}</span>`;
+      if (!d || !d.incluye || !d.incluye.length) return `<div class="item">${row}</div>`;
+      return `<div class="acc">
+        <button type="button" class="item acc-head" aria-expanded="false">${row}<span class="caret" aria-hidden="true">▾</span></button>
+        <div class="acc-panel">
+          <div class="acc-inner">
+            <div>
+              <ul class="incl">${d.incluye.map(i => `<li>${i}</li>`).join("")}</ul>
+              ${d.regalo ? `<p class="gift"><strong>De regalo:</strong> ${d.regalo.toLowerCase()}.</p>` : ""}
+              ${d.favorito ? `<div class="fav-box"><span class="badge-inline">${d.favorito.titulo}</span><p>${d.favorito.texto}</p></div>` : ""}
+              <a class="btn" href="#reservar" data-agendar="${n}">Agendar</a>
+            </div>
+            ${d.foto ? `<img class="acc-photo" loading="lazy" src="${d.foto}" alt="${d.alt || n}">` : ""}
+          </div>
+        </div>
+      </div>`;
+    };
     Object.keys(SERVICES).forEach((cat, i) => {
       const b = document.createElement("button");
       b.className = "tab" + (i === 0 ? " active" : ""); b.textContent = cat; b.dataset.cat = cat;
       tabs.appendChild(b);
       const g = document.createElement("div");
       g.className = "price-group" + (i === 0 ? " active" : ""); g.id = "g-" + cat;
-      g.innerHTML = `<h3>${cat}</h3>` + SERVICES[cat].map(([n, p]) =>
-        `<div class="item"><span class="name">${n}</span><span class="dots"></span><span class="price">${p ? "$" + Number(p).toLocaleString("es-MX") : "Consultar"}</span></div>`).join("");
+      g.innerHTML = `<h3>${cat}</h3>` + SERVICES[cat].map(itemHTML).join("");
       groups.appendChild(g);
       const og = document.createElement("optgroup"); og.label = cat;
       SERVICES[cat].forEach(([n]) => { const o = document.createElement("option"); o.textContent = n; og.appendChild(o); });
       sel.appendChild(og);
     });
+    const ogx = document.createElement("optgroup"); ogx.label = "Diseños y paquetes";
+    OPCIONES_EXTRA.forEach(n => { const o = document.createElement("option"); o.textContent = n; ogx.appendChild(o); });
+    sel.appendChild(ogx);
+
     tabs.addEventListener("click", e => {
       if (!e.target.dataset.cat) return;
       document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === e.target));
       document.querySelectorAll(".price-group").forEach(g => g.classList.toggle("active", g.id === "g-" + e.target.dataset.cat));
     });
+    groups.addEventListener("click", e => {
+      const head = e.target.closest(".acc-head"); if (!head) return;
+      const acc = head.parentElement, open = !acc.classList.contains("open");
+      document.querySelectorAll(".acc.open").forEach(a => { a.classList.remove("open"); a.querySelector(".acc-head").setAttribute("aria-expanded", "false"); });
+      if (open) { acc.classList.add("open"); head.setAttribute("aria-expanded", "true"); }
+    });
 
-    const hello = "Hola, quiero agendar una cita en A New You.";
-    ["heroWa", "waFloat"].forEach(id => document.getElementById(id).href = wa(hello));
+    /* ----- Abrir el formulario "Agenda tu cita" con el servicio elegido ----- */
+    function openBooking(serv) {
+      if (serv) {
+        const opt = [...sel.options].find(o => o.textContent.toLowerCase() === serv.toLowerCase());
+        if (opt) sel.value = opt.value;
+      }
+      $("formAviso").textContent = "";
+      const box = $("bookBox");
+      box.scrollIntoView({ behavior: "smooth", block: "start" });
+      box.classList.remove("flash"); void box.offsetWidth; box.classList.add("flash");
+      setTimeout(() => $("name").focus({ preventScroll: true }), 500);
+    }
+    document.addEventListener("click", e => {
+      const t = e.target.closest("[data-agendar]"); if (!t) return;
+      e.preventDefault(); openBooking(t.dataset.agendar);
+    });
+    document.addEventListener("keydown", e => {
+      const t = e.target.closest && e.target.closest("[data-agendar][role=button]");
+      if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openBooking(t.dataset.agendar); }
+    });
 
-    document.getElementById("bookForm").onsubmit = e => {
+    $("waFloat").href = wa("Hola, quiero agendar una cita en A New You.");
+
+    $("bookForm").onsubmit = e => {
       e.preventDefault();
-      const v = id => document.getElementById(id).value;
-      window.open(wa(`Hola, soy ${v("name")}. Quiero agendar una cita para ${v("service")} en ${v("branch")} el ${v("date")} a las ${v("time")}. ${v("notes")}`), "_blank");
+      const v = id => $(id).value.trim();
+      const faltan = [];
+      if (!v("name")) faltan.push("tu nombre");
+      if (!v("date")) faltan.push("la fecha");
+      if (!v("time")) faltan.push("la hora");
+      if (faltan.length) { $("formAviso").textContent = "Por favor indica " + faltan.join(", ").replace(/, ([^,]*)$/, " y $1") + "."; return; }
+      $("formAviso").textContent = "";
+      const [y, m, d] = v("date").split("-");
+      let msg = `Hola, soy ${v("name")}. Quiero agendar una cita para ${v("service")} en ${v("branch")} el ${d}/${m}/${y} a las ${v("time")}.`;
+      if (v("notes")) msg += ` Notas: ${v("notes")}`;
+      window.open(wa(msg), "_blank");
     };
-    document.getElementById("date").min = new Date().toISOString().split("T")[0];
+    $("date").min = new Date().toISOString().split("T")[0];
 
-    document.getElementById("showcaseGrid").innerHTML = SHOWCASE.map(x =>
-      `<a href="${agendar(x.servicio)}" target="_blank" rel="noopener"><figure>${pic(x.foto, x.alt)}<figcaption>${x.titulo}</figcaption></figure></a>`).join("");
+    /* ----- Showcase con presentaciones de fotos (sin librerías) ----- */
+    $("showcaseGrid").innerHTML = SHOWCASE.map((x, k) => {
+      const many = x.fotos.length > 1;
+      return `<figure class="${many ? "slider" : ""}" role="button" tabindex="0" data-agendar="${x.servicio}" aria-label="Agendar ${x.titulo}">
+        ${many ? `<div class="track">${x.fotos.map(f => pic(f.foto, f.alt)).join("")}</div>
+          <button type="button" class="sl-arrow prev" aria-label="Foto anterior">‹</button>
+          <button type="button" class="sl-arrow next" aria-label="Foto siguiente">›</button>
+          <div class="sl-dots">${x.fotos.map((_, i) => `<button type="button" aria-label="Foto ${i + 1}"${i ? "" : ' class="on"'}></button>`).join("")}</div>`
+          : pic(x.fotos[0].foto, x.fotos[0].alt)}
+        <figcaption>${x.titulo}</figcaption></figure>`;
+    }).join("");
 
-    document.getElementById("bridalGrid").innerHTML = FOTOS_NOVIAS.map(x => `<figure>${pic(x.foto, x.alt)}</figure>`).join("");
+    document.querySelectorAll(".slider").forEach(s => {
+      const track = s.querySelector(".track"), dots = [...s.querySelectorAll(".sl-dots button")], n = dots.length;
+      let i = 0, timer = null, x0 = null, swiped = false;
+      const go = k => { i = (k + n) % n; track.style.transform = `translateX(-${i * 100}%)`; dots.forEach((d, j) => d.classList.toggle("on", j === i)); };
+      const start = () => { stop(); timer = setInterval(() => go(i + 1), SEGUNDOS_PRESENTACION * 1000); };
+      const stop = () => { clearInterval(timer); timer = null; };
+      const ctl = (e, f) => { e.stopPropagation(); e.preventDefault(); f(); start(); };
+      s.querySelector(".prev").addEventListener("click", e => ctl(e, () => go(i - 1)));
+      s.querySelector(".next").addEventListener("click", e => ctl(e, () => go(i + 1)));
+      dots.forEach((d, j) => d.addEventListener("click", e => ctl(e, () => go(j))));
+      s.addEventListener("mouseenter", stop);
+      s.addEventListener("mouseleave", start);
+      s.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; swiped = false; stop(); }, { passive: true });
+      s.addEventListener("touchend", e => {
+        if (x0 !== null) { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { swiped = true; go(dx < 0 ? i + 1 : i - 1); } }
+        x0 = null; start();
+      });
+      s.addEventListener("click", e => { if (swiped) { e.stopImmediatePropagation(); e.preventDefault(); swiped = false; } }, true);
+      start();
+    });
 
-    document.getElementById("cards").innerHTML = SERVICIOS_DETALLE.map(x => `
-      <article class="card${x.etiqueta ? " fav" : ""}">
-        ${x.etiqueta ? `<span class="badge">${x.etiqueta}</span>` : ""}
-        <div class="pic">${pic(x.foto, x.alt)}</div>
-        <div class="body">
-          <h3>${x.nombre}</h3>
-          <div class="cprice">${money(x.precio)}</div>
-          <p class="desc">${x.descripcion}</p>
-          <ul>${x.incluye.map(i => `<li>${i}</li>`).join("")}</ul>
-          ${x.extras ? `<div class="extras">${x.extras.join(" · ")}</div>` : ""}
-          <a class="btn" href="${agendar(x.nombre)}" target="_blank" rel="noopener">Agendar ${x.nombre}</a>
-        </div>
-      </article>`).join("");
+    $("bridalGrid").innerHTML = FOTOS_NOVIAS.map(x => `<figure>${pic(x.foto, x.alt)}</figure>`).join("");
 
-    document.getElementById("branches").innerHTML = SUCURSALES.map(b => `
+    $("branches").innerHTML = SUCURSALES.map(b => `
       <article class="branch">
         <iframe loading="lazy" title="Mapa ${b.nombre}" src="https://www.google.com/maps?q=${encodeURIComponent(b.mapa)}&output=embed"></iframe>
         <div class="info">
@@ -1071,16 +1372,15 @@
           <a class="btn dark" href="${b.comoLlegar}" target="_blank" rel="noopener">Cómo llegar</a>
         </div>
       </article>`).join("");
-    document.getElementById("branch").innerHTML = SUCURSALES.map(b => `<option>${b.nombre}</option>`).join("");
+    $("branch").innerHTML = SUCURSALES.map(b => `<option>${b.nombre}</option>`).join("");
 
-    document.getElementById("designWa").href = wa("Hola, quiero agendar una cita. Te comparto una foto del diseño que me gusta");
-    document.getElementById("bridalWa").href = wa("Hola, quiero información de los paquetes para despedida de soltera / novias.");
+    $("designWa").href = wa("Hola, quiero agendar una cita. Te comparto una foto del diseño que me gusta");
 
-    const rv = document.getElementById("reviewsBtn");
+    const rv = $("reviewsBtn");
     if (GOOGLE_REVIEWS_URL) rv.href = GOOGLE_REVIEWS_URL; else rv.style.display = "none";
 
-    document.getElementById("menuBtn").onclick = () => document.getElementById("menu").classList.toggle("open");
-    document.querySelectorAll("#menu a").forEach(a => a.onclick = () => document.getElementById("menu").classList.remove("open"));
+    $("menuBtn").onclick = () => $("menu").classList.toggle("open");
+    document.querySelectorAll("#menu a").forEach(a => a.onclick = () => $("menu").classList.remove("open"));
   </script>
 </body>
 
