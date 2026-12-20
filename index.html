@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A New You | Nails Spa & Beauty · Guadalupe, N.L.</title>
   <meta name="description"
-    content="Manicure, pedicure, pestañas, cejas y cera en Guadalupe, Nuevo León. Reserva por WhatsApp o en línea.">
+    content="Manicure, pedicure, pestañas, cejas y cera en Guadalupe, Nuevo León. Agenda tu cita por WhatsApp.">
   <meta property="og:title" content="A New You | Nails Spa & Beauty">
   <meta property="og:image" content="images/unascafe.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,6 +21,8 @@
 </script>
   <style>
     :root {
+      /* FOTO DEL BANNER: cambia aquí la ruta por la foto final del salón (ej. images/web/banner-salon.jpg) */
+      --hero-foto: url('images/web/banner-salon.jpg');
       --sand: #e8dcc8;
       --cream: #f7f3ec;
       --white: #ffffff;
@@ -232,7 +234,7 @@
       align-items: center;
       text-align: center;
       color: var(--white);
-      background: linear-gradient(rgba(62, 42, 31, .62), rgba(62, 42, 31, .62)), url('images/sillones.jpg') center/cover
+      background: linear-gradient(rgba(30, 20, 14, .5), rgba(30, 20, 14, .58)), var(--hero-foto) center/cover, var(--brown)
     }
 
     .hero .container {
@@ -561,6 +563,143 @@
       border-top: 2px solid var(--gold)
     }
 
+    /* ===== Marcador de posición para fotos ===== */
+    .ph {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(45deg, var(--wood), var(--wood) 14px, var(--sand) 14px, var(--sand) 28px);
+      color: var(--brown-soft);
+      font-size: .85rem;
+      padding: 12px
+    }
+
+    /* ===== Showcase ===== */
+    .showcase {
+      padding: 60px 0;
+      background: var(--cream)
+    }
+
+    .showcase .gallery figure {
+      position: relative
+    }
+
+    .showcase figcaption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 30px 12px 16px;
+      background: linear-gradient(transparent, rgba(30, 20, 14, .75));
+      color: var(--white);
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.5rem;
+      font-weight: 600
+    }
+
+    /* ===== Tarjetas de servicios con proceso ===== */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      text-align: left
+    }
+
+    .card {
+      position: relative;
+      background: var(--cream);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(74, 51, 38, .08);
+      border-top: 3px solid var(--gold);
+      display: flex;
+      flex-direction: column
+    }
+
+    .card .pic {
+      aspect-ratio: 4/3;
+      background: var(--wood)
+    }
+
+    .card .pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .card .body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1
+    }
+
+    .card h3 {
+      font-size: 1.7rem
+    }
+
+    .card .cprice {
+      color: var(--gold-dark);
+      font-weight: 500;
+      font-size: 1.2rem;
+      margin-bottom: 8px
+    }
+
+    .card .desc {
+      font-size: .9rem;
+      margin-bottom: 10px
+    }
+
+    .card ul {
+      list-style: none;
+      font-size: .88rem;
+      margin-bottom: 18px;
+      flex: 1
+    }
+
+    .card ul li::before {
+      content: "✦ ";
+      color: var(--gold)
+    }
+
+    .card.fav {
+      border: 2px solid var(--gold)
+    }
+
+    .badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--gold);
+      color: var(--white);
+      font-size: .75rem;
+      padding: 6px 14px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, .2)
+    }
+
+    .card .extras {
+      background: var(--sand);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: .85rem;
+      margin-bottom: 14px
+    }
+
+    /* ===== Novias ===== */
+    .bridal {
+      background: var(--cream)
+    }
+
+    .bridal p {
+      max-width: 560px;
+      margin: 0 auto 26px
+    }
+
     .wa {
       position: fixed;
       right: 16px;
@@ -587,6 +726,7 @@
         <ul id="menu">
           <li><a href="#servicios">Servicios</a></li>
           <li><a href="#galeria">Galería</a></li>
+          <li><a href="#novias">Novias</a></li>
           <li><a href="#nosotras">Nosotras</a></li>
           <li><a href="#reservar">Reservar</a></li>
           <li><a href="#sucursales">Sucursales</a></li>
@@ -604,9 +744,19 @@
       <p>Un espacio para renovarte: uñas, pedicure spa, pestañas y cejas, con café en un ambiente tranquilo y elegante.
       </p>
       <div class="btns">
-        <a class="btn" id="heroWa" href="#" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+        <a class="btn" id="heroWa" href="#" target="_blank" rel="noopener">Agendar por WhatsApp</a>
         <a class="btn outline" href="#servicios">Ver servicios</a>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== Showcase (las fotos se editan en SHOWCASE, en la configuración al final del archivo) ===== -->
+  <section class="showcase" id="showcase">
+    <div class="container center">
+      <div class="eyebrow">Lo más pedido</div>
+      <h2>Nuestro trabajo</h2>
+      <div class="line"></div>
+      <div class="gallery" id="showcaseGrid"></div>
     </div>
   </section>
 
@@ -630,6 +780,16 @@
       <div class="tabs" id="tabs"></div>
       <div id="groups" style="text-align:left"></div>
       <p class="note">Precios en MXN, válidos en todas las sucursales de A New You en Nuevo León </p>
+    </div>
+  </section>
+
+  <!-- ===== Servicios con proceso (se editan en SERVICIOS_DETALLE, en la configuración) ===== -->
+  <section id="pedicure" style="padding-top:0">
+    <div class="container center">
+      <div class="eyebrow">Pedicure spa</div>
+      <h2>Conoce cada servicio</h2>
+      <div class="line"></div>
+      <div class="cards" id="cards"></div>
     </div>
   </section>
 
@@ -678,24 +838,32 @@
           <p>Elige tu servicio y te abrimos el chat con el mensaje listo.</p>
           <form id="bookForm">
             <input type="text" id="name" placeholder="Tu nombre" required>
-            <select id="branch">
-              <option>Sucursal Pablo Livas</option>
-              <option>Sucursal Ocampo</option>
-            </select>
+            <select id="branch"></select>
             <select id="service" required></select>
             <div class="row"><input type="date" id="date" required><input type="time" id="time" required></div>
             <textarea id="notes" rows="3" placeholder="Notas (opcional)"></textarea>
-            <button class="btn" type="submit">Enviar por WhatsApp</button>
+            <button class="btn" type="submit">Agendar por WhatsApp</button>
           </form>
         </div>
         <div class="box">
-          <h3>Reserva en línea</h3>
-          <p>Consulta horarios disponibles y agenda tu cita en nuestro calendario.</p>
-          <a class="btn" href="https://citas.calendariodisponible.com/index.php/booking" target="_blank"
-            rel="noopener">Ver horarios y reservar</a>
-          <div id="calendar" style="display:none"></div>
+          <h3>¿Tienes un diseño en mente?</h3>
+          <p>Envíanos la foto por WhatsApp.</p>
+          <p style="margin-top:18px"><a class="btn" id="designWa" href="#" target="_blank" rel="noopener">Enviar foto por
+              WhatsApp</a></p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ===== Despedidas de soltera y novias (contenido final pendiente) ===== -->
+  <section class="bridal" id="novias">
+    <div class="container center">
+      <div class="eyebrow">Paquetes especiales</div>
+      <h2>Despedidas de soltera y novias (bride)</h2>
+      <div class="line"></div>
+      <p>[Texto pendiente] Celebra con tus amigas o prepárate para tu gran día con un paquete pensado para ti.</p>
+      <div class="gallery" id="bridalGrid" style="margin-bottom:30px"></div>
+      <a class="btn" id="bridalWa" href="#" target="_blank" rel="noopener">Pide información de paquetes</a>
     </div>
   </section>
 
@@ -704,35 +872,7 @@
       <div class="eyebrow">Visítanos</div>
       <h2>Nuestras sucursales</h2>
       <div class="line"></div>
-      <div class="branches" style="text-align:left">
-        <article class="branch">
-          <iframe loading="lazy" title="Mapa sucursal Pablo Livas"
-            src="https://www.google.com/maps?q=Av.+Pablo+Livas+425A,+Tres+Caminos,+Guadalupe,+N.L.&output=embed"></iframe>
-          <div class="info">
-            <h3>Sucursal Pablo Livas</h3>
-            <ul>
-              <li>📍 Av. Pablo Livas 425A, Col. Tres Caminos, 67190 Guadalupe, N.L.</li>
-              <li>🕒 Todos los días, 10:00 a 20:30</li>
-              <li>📞 <a href="tel:+528144931066">81 4493 1066</a></li>
-            </ul>
-            <a class="btn dark" href="https://maps.app.goo.gl/g6ppq7sxbz6pB18R8" target="_blank" rel="noopener">Cómo
-              llegar</a>
-          </div>
-        </article>
-        <article class="branch">
-          <iframe loading="lazy" title="Mapa sucursal Ocampo"
-            src="https://www.google.com/maps?q=Ocampo+123,+67202+Guadalupe,+N.L.&output=embed"></iframe>
-          <div class="info">
-            <h3>Sucursal Ocampo</h3>
-            <ul>
-              <li>📍 Ocampo #123, 67202 Guadalupe, N.L.</li>
-              <li>🕒 Todos los días, 10:00 a 20:30</li>
-            </ul>
-            <a class="btn dark" href="https://maps.app.goo.gl/wkrr5GManArDEJwL7" target="_blank" rel="noopener">Cómo
-              llegar</a>
-          </div>
-        </article>
-      </div>
+      <div class="branches" id="branches" style="text-align:left"></div>
     </div>
   </section>
 
@@ -755,11 +895,75 @@
   <a class="wa" id="waFloat" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
 
   <script>
-    /* ===== CONFIGURACIÓN (edita aquí) ===== */
+    /* =====================================================================
+       CONFIGURACIÓN: todo lo editable está aquí
+       ===================================================================== */
+
+    // 1) WhatsApp (un solo lugar). Formato: 52 + número a 10 dígitos, sin espacios.
     const WA_NUMBER = "528144931066";            // CONFIRMAR: el otro número en la lista es 81 4078 1533
-    const EASY_APPOINTMENTS_URL = 'https://citas.calendariodisponible.com/index.php/booking';
     const GOOGLE_REVIEWS_URL = "";               // pega aquí el link de reseñas de Google
 
+    // 2) Servicios con proceso (precios temporales: cambia solo los números)
+    //    foto: "" = muestra un marcador de posición
+    const SERVICIOS_DETALLE = [
+      {
+        nombre: "Pedi Spa", precio: 399,
+        descripcion: "Pedicure completo para pies limpios, suaves y bien cuidados.",
+        incluye: ["Sales relajantes", "Callosidades", "Limpieza de cutícula", "Limpieza de uñas", "Recorte de uñas",
+          "Exfoliante", "Crema hidratante", "Gel liso de regalo"],
+        foto: "", alt: "Pedicure spa en A New You"
+      },
+      {
+        nombre: "Pedi Deluxe", precio: 499,
+        descripcion: "Todo lo del Pedi Spa, con un extra de hidratación.",
+        incluye: ["Todo lo del Pedi Spa", "Mascarilla", "Jelly spa"],
+        foto: "", alt: "Pedicure deluxe con mascarilla y jelly spa"
+      },
+      {
+        nombre: "Pedi Tropical", precio: 599,
+        descripcion: "Nuestra experiencia más completa con frutas de temporada.",
+        incluye: ["Todo lo del Pedi Deluxe", "Frutas de temporada", "Masaje relajante"],
+        etiqueta: "El favorito de nuestras clientas",
+        extras: ["Exfoliación con frutas altas en vitamina C", "Exfoliación profunda", "Piel suave y fresca"],
+        foto: "images/web/pedi-tropical.jpg", alt: "Pies en tina de pedicure con rodajas de naranja y limón"
+      }
+    ];
+
+    // 3) Showcase debajo del banner (foto: "" = marcador de posición)
+    const SHOWCASE = [
+      { titulo: "Pedi Tropical", foto: "images/web/pedi-tropical-showcase.jpg", alt: "Sillón de pedicure con bandeja de naranjas, limones, sales y toalla", servicio: "Pedi Tropical" },
+      { titulo: "Manicure", foto: "images/web/manicure.jpg", alt: "Manicure en tonos azul marino y plata con efecto cromado", servicio: "manicure" },
+      { titulo: "Acrílico", foto: "images/web/acrilico.jpg", alt: "Uñas largas en forma almendra con efecto chrome cobrizo", servicio: "uñas acrílicas" }
+    ];
+
+    // 4) Fotos de la sección Despedidas de soltera y novias (foto: "" = marcador de posición)
+    const FOTOS_NOVIAS = [
+      { foto: "images/web/novias-salon.jpg", alt: "Salón decorado con letrero Bride to Be y clientas en manicure" },
+      { foto: "images/web/novias-bebida.jpg", alt: "Mano sosteniendo una bebida con naranja y etiqueta de despedida" },
+      { foto: "images/web/novias-brindis.jpg", alt: "Brindis con copa entre globos dorados" }
+    ];
+
+    // 5) Sucursales
+    const SUCURSALES = [
+      {
+        nombre: "Sucursal Pablo Livas",
+        direccion: "Av. Pablo Livas 425A, Col. Tres Caminos, 67190 Guadalupe, N.L.",
+        horario: "Todos los días, 10:00 a 20:30",
+        telefono: "81 4493 1066",
+        mapa: "Av. Pablo Livas 425A, Tres Caminos, Guadalupe, N.L.",
+        comoLlegar: "https://maps.app.goo.gl/g6ppq7sxbz6pB18R8"
+      },
+      {
+        nombre: "Sucursal Santa Cruz",
+        direccion: "Santa Cruz #123, 67202 Guadalupe, N.L.",   // CONFIRMAR dirección exacta
+        horario: "Todos los días, 10:00 a 20:30",
+        telefono: "",
+        mapa: "Santa Cruz 123, 67202 Guadalupe, N.L.",
+        comoLlegar: "https://maps.app.goo.gl/wkrr5GManArDEJwL7"   // CONFIRMAR link de la sucursal Santa Cruz
+      }
+    ];
+
+    // 6) Lista general de precios
     const SERVICES = {
       "Manos": [
         ["Mani clásico", "349"], ["Mani spa", "399"], ["Mani deluxe", "499"], ["Mani VIP", "649"]
@@ -770,8 +974,8 @@
         ["Rubber base + efectos", "449"], ["Gelish tono liso", "249"], ["Gelish + efectos", "299"]
       ],
       "Pies": [
-        ["Gel tono liso", "249"], ["Acripie liso", "299"], ["Gel liso + exfoliación", "299"],
-        ["Pedi spa", "399"], ["Pedi deluxe", "499"], ["Pedi tropical", "649"]
+        ["Gel tono liso", "249"], ["Acripie liso", "299"], ["Gel liso + exfoliación", "299"]
+        // Pedi Spa, Pedi Deluxe y Pedi Tropical se agregan solos desde SERVICIOS_DETALLE (no repetir aquí)
       ],
       "Pestañas": [
         ["Lash lifting", "349"], ["Clásicas", "450"], ["Hawaianas", "480"], ["Rímel", "499"],
@@ -793,6 +997,18 @@
       ]
     };
 
+
+    /* ===================== FIN DE CONFIGURACIÓN ===================== */
+
+    const money = p => "$" + Number(p).toLocaleString("es-MX");
+    const wa = t => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t)}`;
+    const agendar = serv => wa(`Hola, quiero agendar una cita para ${serv}.`);
+    const pic = (src, alt) => src
+      ? `<img loading="lazy" src="${src}" alt="${alt}">`
+      : `<div class="ph" role="img" aria-label="${alt}">Foto próximamente</div>`;
+
+    SERVICES["Pies"] = SERVICES["Pies"].concat(SERVICIOS_DETALLE.map(s => [s.nombre, String(s.precio)]));
+
     const tabs = document.getElementById("tabs"), groups = document.getElementById("groups"), sel = document.getElementById("service");
     Object.keys(SERVICES).forEach((cat, i) => {
       const b = document.createElement("button");
@@ -813,21 +1029,52 @@
       document.querySelectorAll(".price-group").forEach(g => g.classList.toggle("active", g.id === "g-" + e.target.dataset.cat));
     });
 
-    const wa = t => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t)}`;
-    const hello = "Hola, quiero reservar una cita en A New You.";
+    const hello = "Hola, quiero agendar una cita en A New You.";
     ["heroWa", "waFloat"].forEach(id => document.getElementById(id).href = wa(hello));
 
     document.getElementById("bookForm").onsubmit = e => {
       e.preventDefault();
       const v = id => document.getElementById(id).value;
-      window.open(wa(`Hola, soy ${v("name")}. Quiero reservar ${v("service")} en ${v("branch")} el ${v("date")} a las ${v("time")}. ${v("notes")}`), "_blank");
+      window.open(wa(`Hola, soy ${v("name")}. Quiero agendar una cita para ${v("service")} en ${v("branch")} el ${v("date")} a las ${v("time")}. ${v("notes")}`), "_blank");
     };
     document.getElementById("date").min = new Date().toISOString().split("T")[0];
 
-    const cal = document.getElementById("calendar");
-    cal.innerHTML = EASY_APPOINTMENTS_URL
-      ? `<iframe class="cal-frame" src="${EASY_APPOINTMENTS_URL}" title="Calendario de reservas"></iframe>`
-      : `<div class="cal-placeholder">Calendario próximamente. Mientras tanto, reserva por WhatsApp.</div>`;
+    document.getElementById("showcaseGrid").innerHTML = SHOWCASE.map(x =>
+      `<a href="${agendar(x.servicio)}" target="_blank" rel="noopener"><figure>${pic(x.foto, x.alt)}<figcaption>${x.titulo}</figcaption></figure></a>`).join("");
+
+    document.getElementById("bridalGrid").innerHTML = FOTOS_NOVIAS.map(x => `<figure>${pic(x.foto, x.alt)}</figure>`).join("");
+
+    document.getElementById("cards").innerHTML = SERVICIOS_DETALLE.map(x => `
+      <article class="card${x.etiqueta ? " fav" : ""}">
+        ${x.etiqueta ? `<span class="badge">${x.etiqueta}</span>` : ""}
+        <div class="pic">${pic(x.foto, x.alt)}</div>
+        <div class="body">
+          <h3>${x.nombre}</h3>
+          <div class="cprice">${money(x.precio)}</div>
+          <p class="desc">${x.descripcion}</p>
+          <ul>${x.incluye.map(i => `<li>${i}</li>`).join("")}</ul>
+          ${x.extras ? `<div class="extras">${x.extras.join(" · ")}</div>` : ""}
+          <a class="btn" href="${agendar(x.nombre)}" target="_blank" rel="noopener">Agendar ${x.nombre}</a>
+        </div>
+      </article>`).join("");
+
+    document.getElementById("branches").innerHTML = SUCURSALES.map(b => `
+      <article class="branch">
+        <iframe loading="lazy" title="Mapa ${b.nombre}" src="https://www.google.com/maps?q=${encodeURIComponent(b.mapa)}&output=embed"></iframe>
+        <div class="info">
+          <h3>${b.nombre}</h3>
+          <ul>
+            <li>📍 ${b.direccion}</li>
+            <li>🕒 ${b.horario}</li>
+            ${b.telefono ? `<li>📞 <a href="tel:+52${b.telefono.replace(/\D/g, "")}">${b.telefono}</a></li>` : ""}
+          </ul>
+          <a class="btn dark" href="${b.comoLlegar}" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </article>`).join("");
+    document.getElementById("branch").innerHTML = SUCURSALES.map(b => `<option>${b.nombre}</option>`).join("");
+
+    document.getElementById("designWa").href = wa("Hola, quiero agendar una cita. Te comparto una foto del diseño que me gusta");
+    document.getElementById("bridalWa").href = wa("Hola, quiero información de los paquetes para despedida de soltera / novias.");
 
     const rv = document.getElementById("reviewsBtn");
     if (GOOGLE_REVIEWS_URL) rv.href = GOOGLE_REVIEWS_URL; else rv.style.display = "none";
