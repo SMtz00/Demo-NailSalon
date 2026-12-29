@@ -803,6 +803,27 @@
       }
     }
 
+    /* Panel con flyer: foto completa arriba, texto y botón debajo */
+    .acc-panel.flyer {
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto
+    }
+
+    .flyer .acc-photo {
+      margin-bottom: 16px
+    }
+
+    .acc-desc {
+      font-size: .92rem;
+      margin-bottom: 16px
+    }
+
+    .intro {
+      font-size: .95rem;
+      margin-bottom: 16px
+    }
+
     /* ===== Presentación de fotos (showcase) ===== */
     .gallery figure[role=button] {
       cursor: pointer
@@ -936,6 +957,89 @@
       margin: 0 auto 26px
     }
 
+    .bridal .cards {
+      max-width: 820px;
+      margin: 0 auto 26px;
+      grid-auto-rows: 1fr
+    }
+
+    .bridal .card {
+      background: var(--white)
+    }
+
+    .bridal .cprice small {
+      display: block;
+      font-size: .78rem;
+      font-weight: 400;
+      color: var(--brown-soft)
+    }
+
+    .bridal .card .dur {
+      font-size: .88rem;
+      margin: 0 0 18px
+    }
+
+    .bridal .card .btn {
+      text-align: center
+    }
+
+    .faq {
+      max-width: 820px;
+      margin: 0 auto 34px
+    }
+
+    .faq details {
+      background: var(--white);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 14px 20px;
+      text-align: left
+    }
+
+    .faq summary {
+      cursor: pointer;
+      font-weight: 500
+    }
+
+    .faq ul {
+      list-style: none;
+      font-size: .9rem;
+      margin-top: 12px
+    }
+
+    .faq li {
+      margin-bottom: 8px
+    }
+
+    .faq li::before {
+      content: "✦ ";
+      color: var(--gold)
+    }
+
+    .bridal .faq-quote {
+      max-width: none;
+      margin: 22px 0 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.5rem;
+      line-height: 1.3
+    }
+
+    .bride-fields {
+      display: grid;
+      gap: 12px
+    }
+
+    .bride-fields[hidden] {
+      display: none
+    }
+
+    .bride-fields p {
+      color: var(--amber);
+      font-size: .85rem
+    }
+
     .wa {
       position: fixed;
       right: 16px;
@@ -1026,6 +1130,17 @@
       <h2>Despedidas de soltera y novias (bride)</h2>
       <div class="line"></div>
       <p>Celebra con tus amigas o prepárate para tu gran día con un paquete pensado para ti. Pídenos información por WhatsApp.</p>
+      <div class="cards" id="bridalCards"></div>
+      <div class="faq">
+        <details>
+          <summary>Preguntas frecuentes</summary>
+          <ul>
+            <li>Espacio reservado solo para ustedes, con música personalizada y ambiente relajante.</li>
+            <li>Datos necesarios para la reservación: fecha, hora, paquete a elegir, nombre de la novia, nombres de las amigas, y contar con uñas naturales.</li>
+          </ul>
+        </details>
+        <p class="faq-quote">Novias relajadas, amigas consentidas; la regla de oro antes del gran día.</p>
+      </div>
       <div class="gallery" id="bridalGrid" style="margin-bottom:30px"></div>
       <a class="btn" id="bridalWa" href="#reservar" data-agendar="Despedida de soltera / Bride">Pide información de paquetes</a>
     </div>
@@ -1075,6 +1190,11 @@
             <input type="text" id="name" placeholder="Tu nombre" required>
             <select id="branch"></select>
             <select id="service" required></select>
+            <div class="bride-fields" id="brideFields" hidden>
+              <input type="text" id="brideName" placeholder="Nombre de la novia" aria-label="Nombre de la novia">
+              <input type="text" id="friendNames" placeholder="Nombres de las amigas" aria-label="Nombres de las amigas">
+              <p>Recuerda: es necesario contar con uñas naturales</p>
+            </div>
             <div class="row"><input type="date" id="date" required><input type="time" id="time" required></div>
             <textarea id="notes" rows="3" placeholder="Notas (opcional)"></textarea>
             <label class="check"><input type="checkbox" id="designPhoto"> Tengo una foto de diseño y la enviaré por
@@ -1126,6 +1246,8 @@
     // 2) Servicios y precios (precios temporales: cambia solo los números).
     //    Formato: ["Nombre", "precio"]  o  ["Nombre", "precio", { incluye: [...], regalo: "...", foto: "...", alt: "..." }]
     //    Si "incluye" tiene elementos, la línea se vuelve desplegable. Si está vacío [], queda como línea normal.
+    //    "desc" (opcional) es un texto corto: se muestra en el panel, debajo de la foto, cuando no hay lista de "incluye".
+    //    Si el archivo de "foto" no existe, el panel muestra solo el texto. Respeta mayúsculas y minúsculas en la ruta.
     //    "favorito" (opcional) muestra el distintivo dorado dentro del panel.
     const SERVICES = {
       "Manos": [
@@ -1167,13 +1289,64 @@
         }]
       ],
       "Pestañas": [
-        ["Lash lifting", "349"], ["Clásicas", "450"], ["Hawaianas", "480"], ["Rímel", "499"],
-        ["Híbridas", "649"], ["Volumen", "699"], ["Mega volumen", "749"],
-        ["Volumen griego", "799"], ["Volumen brasileño", "849"], ["Volumen egipcio", "999"]
+        ["Pestañas clásicas", "450", {
+          foto: "images/pestanas-clasicas.png", alt: "Pestañas clásicas",
+          desc: "La elegancia no destaca, se recuerda. Dale a tu mirada un toque sutil y perfecto."
+        }],
+        ["Pestañas rímel", "499", {
+          foto: "images/pestanas-rimel.png", alt: "Pestañas rímel",
+          desc: "Es la técnica ideal si buscas un efecto natural, elegante y definido."
+        }],
+        ["Pestañas hawaianas", "480", {
+          foto: "images/pestanas-hawaianas.png", alt: "Pestañas hawaianas",
+          desc: "Esta técnica combina fibras ligeras en forma de abanico con picos o 'spikes' entrelazados, logrando un efecto destructurado, con mucho movimiento y textura."
+        }],
+        ["Pestañas híbridas", "599", {
+          foto: "images/pestanas-hibridas.png", alt: "Pestañas híbridas",
+          desc: "El resultado es una mirada con textura, ligera densidad y un efecto rasgado o relleno muy natural, sin verse recargado ni uniforme."
+        }],
+        ["Pestañas volumen", "649", {
+          foto: "images/pestanas-volumen.png", alt: "Pestañas volumen",
+          desc: "Diseñadas para quienes buscan mayor densidad, profundidad y una mirada cautivadora."
+        }],
+        ["Pestañas mega volumen", "799", {
+          foto: "images/pestanas-megavolumen.png", alt: "Pestañas mega volumen",
+          desc: "El servicio definitivo para quienes buscan máxima densidad, dramatismo y un acabado ultranegro."
+        }],
+        ["Pestañas volumen griego", "799", {
+          foto: "images/pestanas-griego.png", alt: "Pestañas volumen griego",
+          desc: "En este servicio se aplican fibras prearmadas en forma de abanicos 3D que abarcan la pestaña natural."
+        }],
+        ["Pestañas volumen brasileño", "849", {
+          foto: "images/pestanas-brasileno.png", alt: "Pestañas volumen brasileño",
+          desc: "Se aplican extensiones tecnológicas en forma de YY sobre cada pestaña natural. Al entrelazarse las puntas, se crea un entramado denso y alineado."
+        }],
+        ["Pestañas volumen egipcias", "999", {
+          foto: "images/pestanas-egipcias.png", alt: "Pestañas volumen egipcias",
+          desc: "Su diseño entrelazado crea un volumen geométrico y tupido, aportando profundidad a la mirada con un toque ligero y una retención prolongada."
+        }],
+        ["Pestañas volumen wispy", "749", {
+          foto: "images/pestanas-wispy.png", alt: "Pestañas volumen wispy",
+          desc: "Picos perfectos, textura increíble. El efecto wispy que todas quieren."
+        }],
+        ["Lash lifting", "399", {
+          foto: "images/lash-lifting.png", alt: "Lash lifting",
+          desc: "Es un procedimiento que eleva, curva y alarga visualmente tus pestañas naturales desde la raíz."
+        }]
       ],
       "Cejas": [
-        ["Lami brows", "299"], ["Organic brows", "349"], ["Henna brows", "349"],
-        ["Microblading", "2500"], ["Microshading", "2800"]
+        ["Lami brows", "299", {
+          foto: "images/lami-brows.png", alt: "Lami brows",
+          desc: "El servicio ideal para quienes buscan cejas más peinadas, definidas, simétricas y con mayor volumen visual. Duración de 3 a 4 semanas."
+        }],
+        ["Organic brows", "349", {
+          foto: "images/organic-brows.png", alt: "Organic brows",
+          desc: "Consiste en trabajar la forma natural del marco respetando la dirección propia del vello. Duración de 3 a 4 semanas."
+        }],
+        ["Henna brows", "399", {
+          foto: "images/henna-brows.png", alt: "Henna brows",
+          desc: "Pigmentación diseñada para dar densidad, definir la forma y rellenar espacios vacíos. Duración de 2 a 3 semanas."
+        }]
       ],
       "Cera": [
         ["Patillas", "80"], ["Ceja", "99"], ["Bozo", "99"], ["Axilas", "120"],
@@ -1184,6 +1357,11 @@
         ["Retiro de gel", "50"], ["Retiro de acrílico", "149"],
         ["Retiro de acrílico exterior", "199"], ["Retiro de rubber", "99"]
       ]
+    };
+
+    //    Párrafo de introducción arriba de la lista de una pestaña (opcional)
+    const INTROS = {
+      "Pestañas": "La mirada es tu presentación al mundo. En nuestro espacio diseñamos cada servicio de forma personalizada para enmarcar tus ojos, destacar tu belleza natural y simplificar tu rutina diaria de maquillaje."
     };
 
     // 3) Opciones extra del formulario (sin precio): las usan la galería y la sección de novias
@@ -1223,6 +1401,20 @@
       { foto: "images/bride2.jpg", alt: "Brindis con copa entre globos dorados" }
     ];
 
+    //    Paquetes de novias: tarjetas de la sección y opciones del formulario
+    const PAQUETES_NOVIAS = [
+      {
+        nombre: "Bride and besties I", precio: "2499", nota: "Precio por confirmar",
+        incluye: ["3 Pedi Tropical + gel liso + efecto perla", "3 mimosas de bienvenida", "3 sashes personalizadas", "3 mascarillas", "1 corona con velo de novia", "3 bandas de cabello", "3 batas durante la estancia", "Tags personalizadas"],
+        duracion: "2 horas y 30 minutos"
+      },
+      {
+        nombre: "Bride and besties II", precio: "4299", nota: "Precio por confirmar",
+        incluye: ["3 sets de uñas acrílicas + diseño a elegir", "3 Pedi Tropical + gel liso + efecto perla", "3 mimosas de bienvenida", "3 sashes personalizadas", "3 mascarillas", "1 corona con velo de novia", "3 bandas de cabello", "3 batas durante la estancia", "Tags personalizadas"],
+        duracion: "4 horas y 30 minutos"
+      }
+    ];
+
     // 6) Sucursales
     const SUCURSALES = [
       {
@@ -1256,9 +1448,20 @@
     const tabs = $("tabs"), groups = $("groups"), sel = $("service");
     const itemHTML = ([n, p, d]) => {
       const row = `<span class="name">${n}</span><span class="dots"></span><span class="price">${money(p)}</span>`;
-      if (!d || !d.incluye || !d.incluye.length) return `<div class="item">${row}</div>`;
+      const head = `<button type="button" class="item acc-head" aria-expanded="false">${row}<span class="caret" aria-hidden="true">▾</span></button>`;
+      if (!d || !d.incluye || !d.incluye.length) {
+        if (!d || !d.desc) return `<div class="item">${row}</div>`;
+        return `<div class="acc">
+        ${head}
+        <div class="acc-panel flyer">
+          ${d.foto ? `<img class="acc-photo" loading="lazy" src="${d.foto}" alt="${d.alt || n}" onerror="this.remove()">` : ""}
+          <p class="acc-desc">${d.desc}</p>
+          <a class="btn" href="#reservar" data-agendar="${n}">Agendar</a>
+        </div>
+      </div>`;
+      }
       return `<div class="acc">
-        <button type="button" class="item acc-head" aria-expanded="false">${row}<span class="caret" aria-hidden="true">▾</span></button>
+        ${head}
         <div class="acc-panel">
           <div class="acc-inner">
             <div>
@@ -1278,14 +1481,14 @@
       tabs.appendChild(b);
       const g = document.createElement("div");
       g.className = "price-group" + (i === 0 ? " active" : ""); g.id = "g-" + cat;
-      g.innerHTML = `<h3>${cat}</h3>` + SERVICES[cat].map(itemHTML).join("");
+      g.innerHTML = `<h3>${cat}</h3>` + (INTROS[cat] ? `<p class="intro">${INTROS[cat]}</p>` : "") + SERVICES[cat].map(itemHTML).join("");
       groups.appendChild(g);
       const og = document.createElement("optgroup"); og.label = cat;
       SERVICES[cat].forEach(([n]) => { const o = document.createElement("option"); o.textContent = n; og.appendChild(o); });
       sel.appendChild(og);
     });
     const ogx = document.createElement("optgroup"); ogx.label = "Diseños y paquetes";
-    OPCIONES_EXTRA.forEach(n => { const o = document.createElement("option"); o.textContent = n; ogx.appendChild(o); });
+    [...OPCIONES_EXTRA, ...PAQUETES_NOVIAS.map(x => x.nombre)].forEach(n => { const o = document.createElement("option"); o.textContent = n; ogx.appendChild(o); });
     sel.appendChild(ogx);
 
     tabs.addEventListener("click", e => {
@@ -1300,12 +1503,19 @@
       if (open) { acc.classList.add("open"); head.setAttribute("aria-expanded", "true"); }
     });
 
+    /* ----- Campos extra del formulario: solo para los paquetes de novias ----- */
+    const esPaqueteNovias = () => PAQUETES_NOVIAS.some(x => x.nombre === sel.value);
+    const syncBride = () => { $("brideFields").hidden = !esPaqueteNovias(); };
+    sel.addEventListener("change", syncBride);
+    window.addEventListener("pageshow", syncBride);
+
     /* ----- Abrir el formulario "Agenda tu cita" con el servicio elegido ----- */
     function openBooking(serv) {
       if (serv) {
         const opt = [...sel.options].find(o => o.textContent.toLowerCase() === serv.toLowerCase());
         if (opt) sel.value = opt.value;
       }
+      syncBride();
       $("formAviso").textContent = "";
       const box = $("bookBox");
       box.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1334,6 +1544,10 @@
       $("formAviso").textContent = "";
       const [y, m, d] = v("date").split("-");
       let msg = `Hola, soy ${v("name")}. Quiero agendar una cita para ${v("service")} en ${v("branch")} el ${d}/${m}/${y} a las ${v("time")}.`;
+      if (esPaqueteNovias()) {
+        if (v("brideName")) msg += ` Nombre de la novia: ${v("brideName")}.`;
+        if (v("friendNames")) msg += ` Nombres de las amigas: ${v("friendNames")}.`;
+      }
       if ($("designPhoto").checked) msg += " Te enviaré una foto del diseño que me gusta.";
       if (v("notes")) msg += ` Notas: ${v("notes")}`;
       window.open(wa(msg), "_blank");
@@ -1374,6 +1588,17 @@
     });
 
     $("bridalGrid").innerHTML = FOTOS_NOVIAS.map(x => `<figure>${pic(x.foto, x.alt)}</figure>`).join("");
+
+    $("bridalCards").innerHTML = PAQUETES_NOVIAS.map(x => `
+      <article class="card">
+        <div class="body">
+          <h3>${x.nombre}</h3>
+          <div class="cprice">${money(x.precio)}<small>${x.nota}</small></div>
+          <ul>${x.incluye.map(i => `<li>${i}</li>`).join("")}</ul>
+          <p class="dur"><strong>Duración de la reservación:</strong> ${x.duracion}</p>
+          <a class="btn" href="#reservar" data-agendar="${x.nombre}">Agendar</a>
+        </div>
+      </article>`).join("");
 
     $("branches").innerHTML = SUCURSALES.map(b => `
       <article class="branch">
